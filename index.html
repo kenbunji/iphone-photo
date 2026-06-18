@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>簡易カメラアプリ</title>
+</head>
+<body>
+    <h2>iPhoneカメラ起動サンプル</h2>
+
+    <input type="file" accept="image/*" capture="environment" id="camera-input">
+
+    <hr>
+    <h3>撮影された写真：</h3>
+    <img id="preview" style="max-width: 100%; height: auto; display: none;">
+
+    <script>
+        const cameraInput = document.getElementById('camera-input');
+        const preview = document.getElementById('preview');
+
+        cameraInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                // 撮影された画像を画面に表示する
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+
+                // 💡 ここでサーバー（Render等）にFormDataを使って
+                // バイナリデータをアップロードする処理を追加できます
+            }
+        });
+    </script>
+</body>
+</html>
